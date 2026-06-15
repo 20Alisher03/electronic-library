@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="22-1-add-audience-and-type" author="admin">
+        <preConditions onFail="MARK_RAN">
+            <not><columnExists tableName="books" columnName="target_audience"/></not>
+        </preConditions>
+        <comment>Добавление аудитории и типа</comment>
+        <addColumn tableName="books">
+            <column name="target_audience" type="VARCHAR(50)"/>
+            <column name="book_type" type="VARCHAR(50)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="22-2-drop-age-limit" author="admin">
+        <preConditions onFail="CONTINUE">
+            <columnExists tableName="books" columnName="age_limit"/>
+        </preConditions>
+        <comment>Безопасное удаление колонки age_limit</comment>
+        <dropColumn tableName="books" columnName="age_limit"/>
+    </changeSet>
+
+    <changeSet id="22-3-drop-price" author="admin">
+        <preConditions onFail="CONTINUE">
+            <columnExists tableName="books" columnName="price"/>
+        </preConditions>
+        <comment>Безопасное удаление колонки price</comment>
+        <dropColumn tableName="books" columnName="price"/>
+    </changeSet>
+
+</databaseChangeLog>

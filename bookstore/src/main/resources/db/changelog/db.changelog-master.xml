@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <include file="db/changelog/changesets/01-init-db.xml"/>
+    <include file="db/changelog/changesets/02-add-fields.xml"/>
+    <include file="db/changelog/changesets/03-create-downloads-table.xml"/>
+    <include file="db/changelog/changesets/04-add-user-id-to-downloads.xml"/>
+    <include file="db/changelog/changesets/05-create-faqs-table.xml"/>
+    <include file="db/changelog/changesets/06-create-reviews-table.xml"/>
+    <include file="db/changelog/changesets/07-create-translations-table.xml"/>
+    <include file="db/changelog/changesets/08-rename-translations-key.xml"/>
+    <include file="db/changelog/changesets/09-rename-translations-fields.xml"/>
+    <include file="db/changelog/changesets/10-add-birth-date-to-users.xml"/>
+    <include file="db/changelog/changesets/11-update-users-table.xml"/>
+
+    <include file="db/changelog/changesets/12-create-books-table.xml"/>
+    <include file="db/changelog/changesets/13-create-reviews-table.xml"/>
+    <include file="db/changelog/changesets/14-create-favorites-table.xml"/>
+    <include file="db/changelog/changesets/15-create-downloads-table.xml"/>
+    <include file="db/changelog/changesets/16-create-translations-table.xml"/>
+    <include file="db/changelog/changesets/17-drop-faqs-table.xml"/>
+    <include file="db/changelog/changesets/18-rename-translations-language-to-lang.xml"/>
+    <include file="db/changelog/changesets/19-add-reset-token.xml"/>
+    <include file="db/changelog/changesets/20-add-avatar-column.xml"/>
+    <include file="db/changelog/changesets/21-create-audit-logs-table.xml"/>
+    <include file="db/changelog/changesets/22-refactor-books-schema.xml"/>
+    <include file="db/changelog/changesets/23-add-user-review-ban.xml"/>
+    <include file="db/changelog/changesets/24-remove-book-description.xml"/>
+    <include file="db/changelog/changesets/25-add-download-date-to-downloads.xml"/>
+    <include file="db/changelog/changesets/26-fix-translations-id-to-bigint.xml"/>
+    <include file="db/changelog/changesets/27-rename-key-to-t-key.xml"/>
+    <include file="db/changelog/changesets/28-add-cascade-delete-downloads.xml"/>
+
+</databaseChangeLog>

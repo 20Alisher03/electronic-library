@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="15-1" author="alisher">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="downloads"/>
+                <columnExists tableName="downloads" columnName="download_date"/>
+            </and>
+        </preConditions>
+        <comment>Переименование колонки даты в downloads</comment>
+        <renameColumn tableName="downloads"
+                      oldColumnName="download_date"
+                      newColumnName="downloaded_at"
+                      columnDataType="TIMESTAMP"/>
+    </changeSet>
+
+</databaseChangeLog>

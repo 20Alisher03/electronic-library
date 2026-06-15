@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="12-1" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="books" columnName="isbn"/></not>
+        </preConditions>
+        <comment>Добавляем isbn, если его нет</comment>
+        <addColumn tableName="books">
+            <column name="isbn" type="VARCHAR(20)">
+                <constraints unique="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="12-2" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="books" columnName="cover_image_url"/></not>
+        </preConditions>
+        <comment>Добавляем cover_image_url, если его нет</comment>
+        <addColumn tableName="books">
+            <column name="cover_image_url" type="VARCHAR(500)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="12-3" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="books" columnName="file_url"/></not>
+        </preConditions>
+        <comment>Добавляем file_url, если его нет</comment>
+        <addColumn tableName="books">
+            <column name="file_url" type="VARCHAR(500)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="12-4" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="books" columnName="category"/></not>
+        </preConditions>
+        <comment>Добавляем category, если её нет</comment>
+        <addColumn tableName="books">
+            <column name="category" type="VARCHAR(100)"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

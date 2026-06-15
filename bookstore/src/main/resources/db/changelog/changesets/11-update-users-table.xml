@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="11-1" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="first_name"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="first_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-2" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="last_name"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="last_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-3" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="middle_name"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="middle_name" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-4" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="user_type"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="user_type" type="VARCHAR(50)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-5" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="phone"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="phone" type="VARCHAR(20)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-6" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="verification_token"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="verification_token" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-7" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="is_verified"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="is_verified" type="BOOLEAN" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-8" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <not><columnExists tableName="users" columnName="created_at"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="11-9" author="alisher">
+        <preConditions onFail="CONTINUE">
+            <and>
+                <columnExists tableName="users" columnName="password"/>
+                <not><columnExists tableName="users" columnName="password_hash"/></not>
+            </and>
+        </preConditions>
+        <renameColumn tableName="users" oldColumnName="password" newColumnName="password_hash" columnDataType="VARCHAR(255)"/>
+    </changeSet>
+
+</databaseChangeLog>
